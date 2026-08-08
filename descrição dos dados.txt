@@ -1,0 +1,77 @@
+EXERCÍCIO
+(Ano de referência do orçamento)
+
+CÓDIGO ÓRGÃO SUPERIOR
+Código identificador do órgão no nível máximo da estrutura governamental
+
+NOME ÓRGÃO SUPERIOR
+Nome do órgão superior correspondente
+
+CÓDIGO ÓRGÃO SUBORDINADO
+Código do órgão vinculado ou subordinado ao órgão superior
+
+NOME ÓRGÃO SUBORDINADO
+Nome do órgão subordinado
+
+CÓDIGO UNIDADE ORÇAMENTÁRIA
+Código da unidade responsável pela execução orçamentária
+
+NOME UNIDADE ORÇAMENTÁRIA
+Nome da unidade orçamentária
+
+CÓDIGO FUNÇÃO
+Código que identifica a grande área de atuação do gasto público
+
+NOME FUNÇÃO
+Nome da função (ex.: Saúde, Educação)
+
+CÓDIGO SUBFUNÇÃO
+Código que detalha a subárea dentro de uma função
+
+NOME SUBFUNÇÃO
+Nome da subfunção correspondente
+
+CÓDIGO PROGRAMA ORÇAMENTÁRIO
+Código do programa que agrupa ações para atingir um objetivo
+
+NOME PROGRAMA ORÇAMENTÁRIO
+Nome do programa orçamentário
+
+CÓDIGO AÇÃO
+Código da ação (projeto, atividade ou operação especial)
+
+NOME AÇÃO
+Nome da ação orçamentária
+
+CÓDIGO CATEGORIA ECONÔMICA
+Código que classifica a despesa em corrente ou de capital
+
+NOME CATEGORIA ECONÔMICA
+Nome da categoria econômica (Despesas Correntes ou de Capital)
+
+CÓDIGO GRUPO DE DESPESA
+Código do grupo de natureza da despesa (ex.: Pessoal, Investimentos)
+
+NOME GRUPO DE DESPESA
+Nome do grupo de despesa
+
+CÓDIGO ELEMENTO DE DESPESA
+Código do elemento mais detalhado da despesa (ex.: Vencimentos, Material de Consumo)
+
+NOME ELEMENTO DE DESPESA
+Nome do elemento de despesa
+
+ORÇAMENTO INICIAL (R$)
+Valor previsto inicialmente no orçamento
+
+ORÇAMENTO ATUALIZADO (R$)
+Valor do orçamento após alterações de complemento por emenda parlamentar (ou diminuição)
+
+ORÇAMENTO EMPENHADO (R$)
+Valor já empenhado (reservado para a despesa)
+
+ORÇAMENTO REALIZADO (R$)
+Valor efetivamente pago ou liquidado
+
+% REALIZADO DO ORÇAMENTO (COM RELAÇÃO AO ORÇAMENTO ATUALIZADO)
+Percentual de execução em relação ao orçamento atualizado (Realizado / Atualizado × 100)
