@@ -60,13 +60,10 @@ def _metric_card(rotulo: str, valor: float) -> None:
     aprox = du.formatar_br_curto(valor)
     st.markdown(
         f"""
-        <div style="background:#FFFFFF;border-radius:16px;padding:12px 14px;
-                    box-shadow:6px 6px 12px rgba(174,174,192,0.25),
-                               -6px -6px 12px rgba(255,255,255,0.95);margin-bottom:10px;">
-            <div style="font-size:11px;font-weight:600;color:#555555;">{rotulo}</div>
-            <div style="font-size:15px;font-weight:700;color:#0F4C81;line-height:1.35;
-                        word-break:break-word;margin-top:2px;">{valor_cheio}</div>
-            <div style="font-size:10.5px;color:#6B7280;margin-top:2px;">≈ {aprox}</div>
+        <div class="metric-card">
+            <div class="m-label">{rotulo}</div>
+            <div class="m-value">{valor_cheio}</div>
+            <div class="m-sub">≈ {aprox}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -132,7 +129,7 @@ def _v5_acao_elemento(df: pd.DataFrame) -> None:
     fig.update_layout(
         height=580,
         margin=dict(l=10, r=10, t=30, b=10),
-        font=dict(family=style.FONTE, color="#333333"),
+        font=dict(family=style.FONTE, color=style.texto()),
         paper_bgcolor="rgba(0,0,0,0)",
     )
     st.plotly_chart(fig, use_container_width=True)
@@ -172,7 +169,7 @@ def _v6_unidade(df: pd.DataFrame) -> None:
     fig.update_layout(
         height=560,
         title="Concentração do gasto por unidade (funnel)",
-        font=dict(family=style.FONTE, color="#333333"),
+        font=dict(family=style.FONTE, color=style.texto()),
         paper_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=10, r=10, t=60, b=10),
     )
@@ -237,14 +234,10 @@ def _v7_tema(df: pd.DataFrame) -> None:
         _metric_card("Empenhado", met["empenhado"])
         st.markdown(
             f"""
-            <div style="background:#FFFFFF;border-radius:16px;padding:12px 14px;
-                        box-shadow:6px 6px 12px rgba(174,174,192,0.25),
-                                   -6px -6px 12px rgba(255,255,255,0.95);margin-bottom:10px;">
-                <div style="font-size:11px;font-weight:600;color:#555555;">% Execução</div>
-                <div style="font-size:15px;font-weight:700;color:#0F4C81;margin-top:2px;">{met['pct_execucao']:.2f}%</div>
-                <div style="font-size:10.5px;color:#6B7280;margin-top:2px;">
-                    Realizado ÷ Atualizado × 100
-                </div>
+            <div class="metric-card">
+                <div class="m-label">% Execução</div>
+                <div class="m-value">{met['pct_execucao']:.2f}%</div>
+                <div class="m-sub">Realizado ÷ Atualizado × 100</div>
             </div>
             """,
             unsafe_allow_html=True,

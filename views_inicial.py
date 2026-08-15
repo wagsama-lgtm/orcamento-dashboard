@@ -57,7 +57,7 @@ def _donut(df: pd.DataFrame, col: str) -> go.Figure:
         showlegend=True,
         legend=dict(
             orientation="v",
-            font=dict(size=11, color="#333333"),
+            font=dict(size=11, color=style.texto()),
             itemclick="toggleothers",
         ),
         margin=dict(l=10, r=10, t=10, b=10),
@@ -187,7 +187,7 @@ def _checkbox_list(df: pd.DataFrame, col: str, key_base: str, altura: int = 260)
                 selecionados.append(op)
 
     st.markdown(
-        f"<div class='card-tight' style='font-size:11px;color:#6B7280;text-align:right;'>"
+        f"<div class='card-tight' style='font-size:11px;color:var(--text-muted);text-align:right;'>"
         f"{len(selecionados)} selecionado(s) de {len(opcoes)}</div>",
         unsafe_allow_html=True,
     )
@@ -204,13 +204,10 @@ def _metric_card(rotulo: str, valor: float, sub: str | None = None) -> None:
         sub = f"≈ {aprox}"
     st.markdown(
         f"""
-        <div style="background:#FFFFFF;border-radius:16px;padding:12px 14px;
-                    box-shadow:6px 6px 12px rgba(174,174,192,0.25),
-                               -6px -6px 12px rgba(255,255,255,0.95);margin-bottom:10px;">
-            <div style="font-size:11px;font-weight:600;color:#555555;">{rotulo}</div>
-            <div style="font-size:15px;font-weight:700;color:#0F4C81;line-height:1.35;
-                        word-break:break-word;margin-top:2px;">{valor_cheio}</div>
-            <div style="font-size:10.5px;color:#6B7280;margin-top:2px;">{sub}</div>
+        <div class="metric-card">
+            <div class="m-label">{rotulo}</div>
+            <div class="m-value">{valor_cheio}</div>
+            <div class="m-sub">{sub}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -236,27 +233,20 @@ def _tabela_descritivo(df: pd.DataFrame, orgaos: list[str], programas: list[str]
         pct = f"{met['pct_execucao']:.2f}%"
         st.markdown(
             f"""
-            <div style="background:#FFFFFF;border-radius:16px;padding:12px 14px;
-                        box-shadow:6px 6px 12px rgba(174,174,192,0.25),
-                                   -6px -6px 12px rgba(255,255,255,0.95);margin-bottom:10px;">
-                <div style="font-size:11px;font-weight:600;color:#555555;">% Executado</div>
-                <div style="font-size:15px;font-weight:700;color:#0F4C81;margin-top:2px;">{pct}</div>
-                <div style="font-size:10.5px;color:#6B7280;margin-top:2px;">
-                    Realizado ÷ Atualizado × 100
-                </div>
+            <div class="metric-card">
+                <div class="m-label">% Executado</div>
+                <div class="m-value">{pct}</div>
+                <div class="m-sub">Realizado ÷ Atualizado × 100</div>
             </div>
             """,
             unsafe_allow_html=True,
         )
         st.markdown(
             f"""
-            <div style="background:#FFFFFF;border-radius:16px;padding:12px 14px;
-                        box-shadow:6px 6px 12px rgba(174,174,192,0.25),
-                                   -6px -6px 12px rgba(255,255,255,0.95);margin-bottom:10px;">
-                <div style="font-size:11px;font-weight:600;color:#555555;">Realizado</div>
-                <div style="font-size:15px;font-weight:700;color:#0F4C81;line-height:1.35;
-                            word-break:break-word;margin-top:2px;">{du.formatar_br(met["realizado"])}</div>
-                <div style="font-size:10.5px;color:#6B7280;margin-top:2px;">≈ {du.formatar_br_curto(met["realizado"])}</div>
+            <div class="metric-card">
+                <div class="m-label">Realizado</div>
+                <div class="m-value">{du.formatar_br(met["realizado"])}</div>
+                <div class="m-sub">≈ {du.formatar_br_curto(met["realizado"])}</div>
             </div>
             """,
             unsafe_allow_html=True,

@@ -19,11 +19,19 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# Garante valor padrão do tema antes da injeção do CSS
+if "dark_mode" not in st.session_state:
+    st.session_state["dark_mode"] = False
+
 style.inject()
 
 
+def _toggle_tema() -> None:
+    st.session_state["dark_mode"] = not st.session_state["dark_mode"]
+
+
 def _render_header() -> None:
-    """Header global: título centralizado + navegação."""
+    """Header global: título centralizado + navegação + toggle de tema."""
     st.markdown(
         '<div class="app-header"><div class="h-left"></div>'
         '<div class="h-title">'
@@ -33,7 +41,7 @@ def _render_header() -> None:
         '<div class="h-right"></div></div>',
         unsafe_allow_html=True,
     )
-    nav_col, _ = st.columns([4, 4])
+    nav_col, tema_col = st.columns([4, 1])
     with nav_col:
         col1, col2 = st.columns(2)
         atual = st.session_state.get("pagina", "inicial")
@@ -51,6 +59,10 @@ def _render_header() -> None:
                 type="primary" if atual == "analise" else "secondary",
                 on_click=lambda: st.session_state.update(pagina="analise"),
             )
+    with tema_col:
+        escuro = style.is_dark()
+        rotulo = "🌙 Escuro" if not escuro else "☀️ Claro"
+        st.button(rotulo, use_container_width=True, on_click=_toggle_tema, key="btn_tema")
 
 
 def main() -> None:
